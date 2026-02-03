@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --bg-color: #050505;
+  --surface-color: #121212;
+  --surface-highlight: #1e1e1e;
+
+  --primary: #ccff00; /* Acid Lime */
+  --secondary: #00f0ff; /* Cyan */
+  --accent: #ff003c; /* Neon Red/Pink */
+
+  --text-main: #ffffff;
+  --text-dim: #a1a1a1;
+
+  --font-main: "Space Grotesk", sans-serif;
+
+  --glass: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  /* User requested much larger gradients */
+  background: 
+    radial-gradient(circle at 0% 0%, rgba(204, 255, 0, 0.2), transparent 70%), /* Primary - Top Left, huge */
+    radial-gradient(circle at 100% 100%, rgba(0, 240, 255, 0.2), transparent 70%), /* Secondary - Bottom Right, huge */
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 60, 0.1), transparent 60%), /* Accent - Center */
+    linear-gradient(135deg, #050505 0%, #1a1a1a 100%);
+  background-size: 150% 150%;
+  animation: bgPulse 15s ease infinite alternate;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes bgPulse {
+  0% { background-size: 150% 150%; }
+  100% { background-size: 170% 170%; }
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Utilities */
+.glass-panel {
+  /* User requested translucent blur */
+  background: rgba(20, 20, 20, 0.4); /* Slightly darker/more visible translucent base */
+  backdrop-filter: blur(25px); /* Stronger blur */
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 12px 40px 0 rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 12px 32px;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  background: var(--primary);
+  color: var(--bg-color);
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+}
+
+.option-item {
+  width: 100%; 
+  text-align: left; 
+  font-family: var(--font-main);
+  font-size: 1.1rem; 
+  padding: 1.2rem;
+  text-transform: none;
+  cursor: default;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.03) 100%);
+  color: var(--text-main);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.option-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(204, 255, 0, 0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.option-item:hover {
+  border-color: var(--primary);
+  background: rgba(204, 255, 0, 0.05); /* Slight lime tint */
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 
+    0 10px 20px rgba(0,0,0,0.2),
+    0 0 15px rgba(204, 255, 0, 0.1); /* Glow */
+}
+
+.option-item:hover::before {
+  transform: translateX(100%);
+}
+
+.option-item:hover span {
+  text-shadow: 0 0 8px var(--primary);
+}
+
+/* Animations included via GSAP mostly, but some CSS defaults */
+.fade-enter {
+  opacity: 0;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 300ms;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+/* Timer Styles */
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.timer-blink {
+  animation: blink 1s infinite;
+}
+
+.timer-normal {
+  color: var(--primary);
+  text-shadow: 0 0 10px rgba(204, 255, 0, 0.4);
+  animation: blink 1s infinite;
+}
+
+.timer-warning {
+  color: var(--accent);
+  text-shadow: 0 0 15px rgba(255, 0, 60, 0.6);
+  animation: blink 0.5s infinite; /* Faster blink on warning */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
